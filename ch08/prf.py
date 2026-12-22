@@ -55,9 +55,14 @@ def split(n):
             return ("imp", left, right)
     return None
 
+def is_code(n):
+    # 記号列のコードか（どの桁も 0 でないか）
+    return n > 0 and all(digit(n, i) > 0
+                         for i in range(length(n)))
+
 def is_formula(n):
     # 長さが必ず縮む再帰（累積再帰で書き直せる）
-    t = split(n) if n > 0 else None
+    t = split(n) if is_code(n) else None
     if t is None:
         return False
     return all(is_formula(m) for m in t[1:]
@@ -108,6 +113,8 @@ def lines(x):
     return out + [cur]
 
 def prf(x, y):
+    if not is_code(x):
+        return 0
     ls = lines(x)
     for i, f in enumerate(ls):
         ok = is_formula(f) and (

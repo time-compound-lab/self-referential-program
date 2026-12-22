@@ -8,19 +8,25 @@ def forever():
     while True:
         yield
 
-def collatz_hunt():
-    # 1 に落ちない数（コラッツ予想の反例）を探す
-    n = 1
-    while True:
-        n += 1
-        m = n
-        while m != 1:
-            m = m // 2 if m % 2 == 0 else 3 * m + 1
-            yield
+def is_prime(n):
+    return n >= 2 and all(
+        n % d for d in range(2, int(n**0.5) + 1))
+
+def goldbach(n):
+    # 偶数 n は二つの素数の和に書けるか
+    return any(is_prime(p) and is_prime(n - p)
+               for p in range(2, n))
+
+def goldbach_hunt():
+    # 二つの素数の和に書けない偶数を探し、
+    # 見つけたら止まる
+    n = 4
+    while goldbach(n):
         yield
+        n += 2
 
 PROGS = {"count10": count10, "forever": forever,
-         "collatz_hunt": collatz_hunt}
+         "goldbach_hunt": goldbach_hunt}
 
 def theorems():
     # おもちゃの理論が証明する文を、順に列挙する
@@ -37,7 +43,7 @@ def theorems():
                 del runs[name]
                 yield ("halt", name)
 
-def halts(name, budget=10**6):
+def halts(name, budget=10**5):
     for i, (kind, p) in enumerate(theorems()):
         if p == name:
             return kind == "halt"
@@ -50,4 +56,4 @@ for name in PROGS:
 # ---- 実行結果 ----
 # count10 True
 # forever False
-# collatz_hunt 決着がつかない（打ち切り）
+# goldbach_hunt 決着がつかない（打ち切り）

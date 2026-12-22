@@ -43,7 +43,7 @@ def divides(d, n):
     # d が n を割り切るか（有界な探索）
     r = 0
     for k in range(n + 1):
-        r = r + eq(mul(d, k), n)
+        r = add(r, eq(mul(d, k), n))
     return is_zero(is_zero(r))
 
 def is_prime(n):
