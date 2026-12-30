@@ -68,27 +68,27 @@ def check(steps):
 
 G, bot = "G", "bot"
 bG = box(G)
-steps = [
-    (imp(G, neg(bG)), "given"),           # 1
-    (box(imp(G, neg(bG))), "D1", 1),      # 2
-    (imp(box(imp(G, neg(bG))),
-         imp(bG, box(neg(bG)))), "D2"),   # 3
-    (imp(bG, box(neg(bG))), "taut", 2, 3),  # 4
-    (imp(bG, box(bG)), "D3"),             # 5
-    (imp(bG, imp(neg(bG), bot)), "taut"),   # 6
-    (box(imp(bG, imp(neg(bG), bot))),
-     "D1", 6),                            # 7
-    (imp(box(imp(bG, imp(neg(bG), bot))),
-         imp(box(bG),
-             box(imp(neg(bG), bot)))), "D2"),  # 8
-    (imp(box(imp(neg(bG), bot)),
-         imp(box(neg(bG)), box(bot))), "D2"),  # 9
-    (imp(bG, box(bot)), "taut",
-     4, 5, 7, 8, 9),                      # 10
-    (imp(neg(bG), G), "given"),           # 11
-    (imp(neg(box(bot)), G), "taut", 10, 11),  # 12
-]
-print("Con(T) -> G を導けた:", check(steps))
+steps = {
+    1: (imp(G, neg(bG)), "given"),
+    2: (box(imp(G, neg(bG))), "D1", 1),
+    3: (imp(box(imp(G, neg(bG))),
+            imp(bG, box(neg(bG)))), "D2"),
+    4: (imp(bG, box(neg(bG))), "taut", 2, 3),
+    5: (imp(bG, box(bG)), "D3"),
+    6: (imp(bG, imp(neg(bG), bot)), "taut"),
+    7: (box(imp(bG, imp(neg(bG), bot))),
+        "D1", 6),
+    8: (imp(box(imp(bG, imp(neg(bG), bot))),
+            imp(box(bG),
+                box(imp(neg(bG), bot)))), "D2"),
+    9: (imp(box(imp(neg(bG), bot)),
+            imp(box(neg(bG)), box(bot))), "D2"),
+    10: (imp(bG, box(bot)), "taut",
+         4, 5, 7, 8, 9),
+    11: (imp(neg(bG), G), "given"),
+    12: (imp(neg(box(bot)), G), "taut", 10, 11),
+}
+print("Con(T) -> G を導けた:", check(steps.values()))
 
 # 間違った導出はちゃんと NG になる
 print(check([(neg(box(bot)), "taut")]))
